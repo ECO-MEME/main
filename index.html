@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECO — Small steps. Big forest.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deep-forest: #0f1f14;
+      --forest: #1f3b28;
+      --leaf: #7ed957;
+      --leaf-dark: #5bbf45;
+      --gold: #f4d35e;
+      --cream: #f6f4ec;
+      --muted: #63756b;
+      --card: #0f2618;
+      --glow: rgba(126, 217, 87, 0.22);
+      --shadow: 0 24px 60px rgba(10, 25, 15, 0.35);
+      --border: rgba(255, 255, 255, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Manrope', 'Space Grotesk', sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(244, 211, 94, 0.12), transparent 30%),
+                  radial-gradient(circle at 80% 0%, rgba(126, 217, 87, 0.18), transparent 25%),
+                  radial-gradient(circle at 40% 80%, rgba(111, 210, 166, 0.18), transparent 30%),
+                  linear-gradient(145deg, #0b1911, #0d1e14 50%, #0f2618);
+      color: #f7fbf6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+      mix-blend-mode: soft-light;
+    }
+
+    .container {
+      width: min(1200px, 95vw);
+      margin: 0 auto;
+      padding: 64px 0 96px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: center;
+      padding: 32px 0 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      background: rgba(126, 217, 87, 0.12);
+      border: 1px solid rgba(126, 217, 87, 0.25);
+      color: var(--leaf);
+      border-radius: 999px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', 'Manrope', sans-serif;
+      font-size: clamp(36px, 4vw, 52px);
+      line-height: 1.1;
+      margin: 18px 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: #dfe9e1;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    .tagline {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      background: rgba(244, 211, 94, 0.18);
+      border-radius: 12px;
+      border: 1px solid rgba(244, 211, 94, 0.2);
+      color: var(--cream);
+      margin: 16px 0 0;
+      font-weight: 600;
+    }
+
+    .cta {
+      display: flex;
+      gap: 14px;
+      margin: 22px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 180ms ease, box-shadow 180ms ease, border 180ms ease;
+      cursor: pointer;
+    }
+
+    .btn.primary {
+      background: linear-gradient(120deg, var(--leaf), #9df57b);
+      color: #0c1c12;
+      box-shadow: 0 14px 38px rgba(126, 217, 87, 0.28);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border);
+      color: #f7fbf6;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.35);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: #e8f3ec;
+      font-weight: 600;
+    }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-card {
+      width: min(440px, 90%);
+      padding: 24px;
+      background: rgba(16, 37, 23, 0.86);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(4px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(46px);
+      opacity: 0.7;
+    }
+
+    .hero-card::before {
+      width: 280px;
+      height: 280px;
+      background: rgba(126, 217, 87, 0.16);
+      top: -60px;
+      right: -60px;
+    }
+
+    .hero-card::after {
+      width: 240px;
+      height: 240px;
+      background: rgba(244, 211, 94, 0.18);
+      bottom: -40px;
+      left: -60px;
+    }
+
+    .hero-card img {
+      width: 120px;
+      height: auto;
+      display: block;
+      margin: 0 auto 12px;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.4));
+    }
+
+    .mini {
+      display: inline-flex;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: #e5efe6;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 36px 0;
+    }
+
+    .card {
+      background: rgba(14, 29, 20, 0.7);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.32);
+    }
+
+    .card h3 {
+      font-family: 'Space Grotesk', 'Manrope', sans-serif;
+      font-size: 18px;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: #cfe0d6;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', 'Manrope', sans-serif;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      color: #cfe0d6;
+      margin-bottom: 22px;
+      max-width: 720px;
+      line-height: 1.7;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(126, 217, 87, 0.14);
+      border: 1px solid rgba(126, 217, 87, 0.3);
+      color: #eaffed;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .list-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      align-items: flex-start;
+      color: #dce8df;
+      line-height: 1.5;
+    }
+
+    .list-item strong {
+      color: #fefefe;
+      letter-spacing: -0.01em;
+    }
+
+    .accent {
+      color: var(--leaf);
+    }
+
+    .ribbon {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 20px 0 12px;
+    }
+
+    .ribbon .pill {
+      background: rgba(244, 211, 94, 0.12);
+      border: 1px solid rgba(244, 211, 94, 0.18);
+      color: #f7f2e0;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .timeline .card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(126, 217, 87, 0.08), rgba(244, 211, 94, 0.05));
+      pointer-events: none;
+    }
+
+    .footer {
+      margin-top: 42px;
+      padding: 22px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: #d5e4d9;
+      background: rgba(255, 255, 255, 0.02);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .callout {
+      margin-top: 32px;
+      padding: 26px;
+      border-radius: 18px;
+      border: 1px solid rgba(126, 217, 87, 0.35);
+      background: linear-gradient(135deg, rgba(126, 217, 87, 0.16), rgba(244, 211, 94, 0.12));
+      color: #0f1f14;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+    }
+
+    .callout h2 {
+      color: #0f1f14;
+      margin-bottom: 10px;
+      font-family: 'Space Grotesk', 'Manrope', sans-serif;
+    }
+
+    .callout p {
+      color: #142419;
+    }
+
+    .callout .cta {
+      margin-top: 16px;
+    }
+
+    .callout .btn.primary {
+      background: #0f1f14;
+      color: #eaffed;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+    }
+
+    .callout .btn.secondary {
+      background: rgba(15, 31, 20, 0.12);
+      color: #0f1f14;
+      border-color: rgba(15, 31, 20, 0.4);
+    }
+
+    @media (max-width: 960px) {
+      header {
+        grid-template-columns: 1fr;
+        padding-top: 12px;
+      }
+      .hero-card {
+        margin-top: 12px;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-top: 32px;
+      }
+      h1 {
+        font-size: 32px;
+      }
+      .cta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">Charity-first • Community calm • Meme done right</div>
+        <h1>EcoMeme Coin (ECO)</h1>
+        <p>ECO is a wholesome, transparent meme coin built around Sprouty—the tiny green friend who believes every small eco-action matters. We keep the vibe kind, the treasury visible, and the community in control so you can feel financially safe and sound while backing real-world good.</p>
+        <div class="tagline">Small steps. Big forest.</div>
+        <div class="cta">
+          <a class="btn primary" href="#safety">Get ECO safely</a>
+          <a class="btn secondary" href="#charity">See charity plan</a>
+        </div>
+        <div class="trust-row">
+          <div class="pill">🛡️ Community multisig controls every move</div>
+          <div class="pill">🌱 Donations earmarked + published receipts</div>
+          <div class="pill">📖 Open docs, calm supply, no hype spikes</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-card">
+          <span class="mini">Transparent by default</span>
+          <img src="LOGO.png" alt="EcoMeme Coin logo featuring Sprouty">
+          <p style="text-align:center; color:#e8f3ec;">Trustworthy, charity-forward meme coin with a soft heart and clear numbers.</p>
+          <div class="ribbon">
+            <div class="pill">Secure treasury view (community dashboard)</div>
+            <div class="pill">Impact ledger: every eco donation traced</div>
+            <div class="pill">Calm rewards, no pressure to FOMO</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="safety">
+      <div class="section-title">How ECO keeps you safe & sound</div>
+      <div class="section-sub">No wild promises—just transparent mechanics, published receipts, and safeguards that make ECO feel steady. Every move is designed to protect holders and amplify eco-good.</div>
+      <div class="stat-grid">
+        <div class="card">
+          <h3>Community multisig</h3>
+          <p>Funds can only move with multiple community approvals. Clear signers, rotating seats, and socialized control keep power balanced.</p>
+        </div>
+        <div class="card">
+          <h3>Visible treasury</h3>
+          <p>Wallets, flows, and caps are published in plain English. You see what comes in, what goes to charity, and what remains reserved.</p>
+        </div>
+        <div class="card">
+          <h3>Calm supply curve</h3>
+          <p>No surprise mints. Predictable, time-based unlocks with community notice and optional pauses if the market feels shaky.</p>
+        </div>
+        <div class="card">
+          <h3>Steady-holder rewards</h3>
+          <p>Rewards favor consistent holders over hype-chasers. Think: streak rewards for sticking around and voting on eco causes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="charity" style="margin-top: 12px;">
+      <div class="section-title">Charity, receipts, and real impact</div>
+      <div class="section-sub">ECO ties every milestone to an eco-friendly action. Donations are pre-committed, tracked, and publicly verified so you can celebrate without worrying where funds go.</div>
+      <div class="two-col">
+        <div class="card">
+          <div class="badge">Impact loop</div>
+          <div class="list">
+            <div class="list-item">🌍 <span><strong>20% charity rail</strong> earmarked for eco partners; signatures + receipts posted before funds move.</span></div>
+            <div class="list-item">📜 <span><strong>Impact ledger</strong> tracks trees planted, cleanups funded, and volunteer hours sparked by the community.</span></div>
+            <div class="list-item">🤝 <span><strong>Partner screens</strong> for transparent NGOs with public reporting so everyone sees the downstream effect.</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="badge">Trusty comfort layer</div>
+          <div class="list">
+            <div class="list-item">🧾 <span>Quarterly “calm reports” summarize treasury status, donations, and next approvals.</span></div>
+            <div class="list-item">🚦 <span>Safety switches let the community pause movements during volatility and resume only after a vote.</span></div>
+            <div class="list-item">🎋 <span>Sprouty stories celebrate each impact—because transparency is more fun when it feels human.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 36px;">
+      <div class="section-title">Light token story</div>
+      <div class="section-sub">EcoMeme Coin is a concept that prefers kindness over hype. Everything is designed for longevity, clarity, and eco-good.</div>
+      <div class="timeline">
+        <div class="card">
+          <h3>Community-first launch</h3>
+          <p>No private whales. Fair community distribution with public caps and a transparent treasury address.</p>
+        </div>
+        <div class="card">
+          <h3>Eco action layer</h3>
+          <p>Every milestone triggers a real-world eco action with receipts (tree planting, cleanups, micro-grants).</p>
+        </div>
+        <div class="card">
+          <h3>Calm growth cadence</h3>
+          <p>Scheduled reviews keep growth in check. Governance polls decide on pace, never impulsive flips.</p>
+        </div>
+        <div class="card">
+          <h3>Open, friendly culture</h3>
+          <p>Wholesome memes, kid-safe humor, and inclusive vibes. We celebrate tiny wins and real progress.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 36px;">
+      <div class="section-title">What backing ECO feels like</div>
+      <div class="stat-grid">
+        <div class="card">
+          <h3>Financially calm</h3>
+          <p>Clear risk callouts, public wallets, and deliberate pacing. No “ape now” pressure—just transparent steps.</p>
+        </div>
+        <div class="card">
+          <h3>Charity-forward</h3>
+          <p>A portion of every milestone is directed to vetted eco causes, with receipts to prove it and stories to celebrate it.</p>
+        </div>
+        <div class="card">
+          <h3>Community governed</h3>
+          <p>Multisig, on-chain polls, and rotating stewards keep ECO accountable. You help steer where Sprouty grows.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="callout" style="margin-top: 44px;">
+      <h2>Ready to back a meme that gives back?</h2>
+      <p>Sprouty is waiting to plant the next seed. Join the community, review the open treasury, and pick the next eco action together.</p>
+      <div class="cta">
+        <a class="btn primary" href="#safety">Open the safety checklist</a>
+        <a class="btn secondary" href="#charity">Pick an eco cause</a>
+      </div>
+    </section>
+
+    <div class="footer">
+      EcoMeme Coin is a wholesome meme-token concept—kind vibes first, charity powered by community approvals, and calm pacing by design. Always review risks, read the docs, and celebrate the small steps. 🌱
+    </div>
+  </div>
+</body>
+</html>
